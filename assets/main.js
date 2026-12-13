@@ -1,5 +1,5 @@
 "use strict";
-/* Tibbiy Kimyo — bosh sahifa: 10 laboratoriya menyusi, qidiruv, progress va pH shkalasi */
+/* Tibbiy Kimyo — bosh sahifa: 10 laboratoriya menyusi, qidiruv va progress */
 
 const LABS = [
   { id: 1, file: "labs/01-ionlar.html", group: "anorg", groupLabel: "Bioanorganik", accent: "#2a7b6f",
@@ -115,100 +115,7 @@ function renderCards() {
   }).join("");
 }
 
-/* ============ HERO: SVG laboratoriya sahnasi ============ */
-function heroSVG() {
-  const tubes = [
-    { c: "#2f6fd6", l: "Biuret" },
-    { c: "#1d3f9e", l: "Berlin lazuri" },
-    { c: "#b34a1c", l: "Feling" },
-    { c: "#e05a8c", l: "Fenolftalein" },
-    { c: "#e8b23a", l: "Ksantoprotein" }
-  ];
-  let s = `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rangli reaksiyalar: probirkalarda biuret, berlin lazuri, Feling, fenolftalein va ksantoprotein">
-  <defs>
-    <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16464b"/><stop offset="1" stop-color="#0c2a2e"/></linearGradient>
-    <linearGradient id="hgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-    <radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="640" height="400" fill="url(#hbg)"/>
-  <g stroke="#ffffff" stroke-opacity=".05">${Array.from({ length: 16 }, (_, i) => `<line x1="${i * 40}" y1="0" x2="${i * 40}" y2="400"/>`).join("")}${Array.from({ length: 10 }, (_, i) => `<line x1="0" y1="${i * 40}" x2="640" y2="${i * 40}"/>`).join("")}</g>
-  <circle cx="320" cy="200" r="230" fill="url(#hglow)"/>
-  <rect x="0" y="318" width="640" height="82" fill="#0a2124"/>
-  <rect x="0" y="314" width="640" height="6" fill="#3d6b6f"/>
-  <rect x="70" y="222" width="500" height="12" rx="3" fill="#8a5a33"/>
-  <rect x="84" y="234" width="10" height="80" fill="#6e4526"/><rect x="546" y="234" width="10" height="80" fill="#6e4526"/>`;
-  tubes.forEach((t, i) => {
-    const x = 110 + i * 100, top = 70, h = 210, w = 40;
-    const lvl = 0.42 + (i % 2) * 0.08;
-    const ly = top + h - h * lvl;
-    s += `<g class="h-tube" style="animation-delay:${i * 0.35}s">
-      <path d="M${x - w / 2} ${top} V${top + h - w / 2} a${w / 2} ${w / 2} 0 0 0 ${w} 0 V${top}" fill="#e9f3f4" fill-opacity=".1" stroke="#a9c9cc" stroke-width="2.5"/>
-      <path d="M${x - w / 2 + 2} ${ly} V${top + h - w / 2} a${w / 2 - 2} ${w / 2 - 2} 0 0 0 ${w - 4} 0 V${ly} Z" fill="${t.c}" opacity=".9"/>
-      <ellipse cx="${x}" cy="${ly}" rx="${w / 2 - 2}" ry="3" fill="#fff" opacity=".25"/>
-      <rect x="${x - w / 2 - 4}" y="${top - 6}" width="${w + 8}" height="8" rx="3" fill="#a9c9cc"/>
-      <path d="M${x - w / 2 + 4} ${top + 8} V${top + h - 26}" stroke="url(#hgl)" stroke-width="6" stroke-linecap="round"/>
-      ${[0, 1, 2].map(k => `<circle class="h-bub" cx="${x - 8 + k * 8}" cy="${top + h - 20}" r="${2 + k % 2}" fill="#fff" opacity=".5" style="animation-delay:${(i * 0.5 + k * 0.7).toFixed(1)}s"/>`).join("")}
-      <text x="${x}" y="${top + h + 54}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe3e4">${t.l}</text>
-    </g>`;
-  });
-  s += `<g font-family="ui-monospace,monospace" font-size="13" fill="#ffd27a" opacity=".85">
-    <text x="24" y="34">pH 7,36–7,44</text>
-    <text x="616" y="34" text-anchor="end">C₆H₁₂O₆</text>
-  </g></svg>`;
-  return s;
-}
-
-/* ============ INTERAKTIV pH SHKALASI ============ */
-const UNIV = [
-  [0, "#c62828"], [2, "#e5531a"], [4, "#f2a31c"], [6, "#e8d32a"], [7, "#7cbf3a"],
-  [8, "#2f9a5a"], [10, "#2369b3"], [12, "#4b3a9e"], [14, "#5b2a7e"]
-];
-const FLUIDS = [
-  { ph: 1.5, n: "Oshqozon shirasi", d: "Erkin HCl hisobiga juda kislotali muhit (pH 0,9–2,0): pepsinni faollashtiradi va mikroblarni yoʻqotadi. 3-laboratoriya ishi." },
-  { ph: 4.5, n: "Siydik (kislotali chegara)", d: "Siydik pH i 4,5–8,0 oraligʻida oʻzgaradi — ovqatlanish va kislota-ishqor holatiga bogʻliq." },
-  { ph: 6.8, n: "Soʻlak", d: "Soʻlak pH i 6,4–7,4; amilaza fermenti shu muhitda faol, fosfat va gidrokarbonat buferlari ushlab turadi." },
-  { ph: 7.4, n: "Qon plazmasi", d: "pH 7,36–7,44 — gidrokarbonat, fosfat, gemoglobin va oqsil buferlari tufayli juda barqaror. 7,0 dan past yoki 7,8 dan yuqori — hayot uchun xavfli." },
-  { ph: 8.2, n: "Oʻt suyuqligi / ichak shirasi", d: "Kuchsiz ishqoriy (pH 7,8–8,6): oshqozondan kelgan kislotali massani neytrallaydi, lipaza va tripsin uchun qulay." }
-];
-function phColor(ph) {
-  for (let i = 1; i < UNIV.length; i++) {
-    if (ph <= UNIV[i][0]) {
-      const [a, ca] = UNIV[i - 1], [b, cb] = UNIV[i];
-      const t = (ph - a) / (b - a);
-      const p = h => [1, 3, 5].map(k => parseInt(h.substr(k, 2), 16));
-      const A = p(ca), B = p(cb);
-      return "#" + A.map((v, k) => Math.round(v + (B[k] - v) * t).toString(16).padStart(2, "0")).join("");
-    }
-  }
-  return UNIV[UNIV.length - 1][1];
-}
-function updatePH(val) {
-  const ph = val / 10;
-  const svg = document.getElementById("twSvg"), ro = document.getElementById("twReadout"), ds = document.getElementById("twDesc");
-  if (!svg || !ro || !ds) return;
-  const near = FLUIDS.reduce((a, f) => Math.abs(f.ph - ph) < Math.abs(a.ph - ph) ? f : a);
-  const H = Math.pow(10, -ph);
-  const muhit = ph < 6.95 ? "kislotali" : ph > 7.05 ? "ishqoriy" : "neytral";
-  ro.textContent = `pH ${ph.toFixed(1).replace(".", ",")} · ${muhit}`;
-  ds.innerHTML = Math.abs(near.ph - ph) <= 0.6
-    ? `<b>${near.n}:</b> ${near.d}`
-    : `[H⁺] = ${H.toExponential(1).replace(".", ",").replace("e-", "·10⁻").replace("e+0", "")} mol/l. Shkalada biologik suyuqliklarni topish uchun surgichni suring.`;
-  const c = phColor(ph);
-  let marks = FLUIDS.map(f => `<line x1="${8 + f.ph / 14 * 134}" y1="44" x2="${8 + f.ph / 14 * 134}" y2="50" stroke="#cfe3e4" stroke-width=".8"/>`).join("");
-  let grad = UNIV.map(([p, col]) => `<stop offset="${p / 14}" stop-color="${col}"/>`).join("");
-  svg.innerHTML = `
-    <defs><linearGradient id="phg">${grad}</linearGradient></defs>
-    <rect width="150" height="54" fill="#0c2427"/>
-    <rect x="55" y="4" width="40" height="34" rx="4" fill="${c}" opacity=".88" stroke="#7aa4a8" stroke-width="1.2"/>
-    <rect x="58" y="6" width="4" height="30" rx="2" fill="#fff" opacity=".22"/>
-    <rect x="8" y="44" width="134" height="6" rx="3" fill="url(#phg)"/>
-    ${marks}
-    <circle cx="${8 + ph / 14 * 134}" cy="47" r="3.6" fill="#fff" stroke="#0c2427" stroke-width="1.2"/>`;
-}
-
 document.addEventListener("DOMContentLoaded", () => {
-  const hero = document.getElementById("heroArt");
-  if (hero) hero.innerHTML = heroSVG();
   renderSummary();
   renderCards();
 
@@ -222,8 +129,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const si = document.getElementById("labSearch");
   if (si) si.addEventListener("input", e => { searchQuery = e.target.value; renderCards(); });
 
-  const sl = document.getElementById("twSlider");
-  if (sl) { updatePH(+sl.value); sl.addEventListener("input", e => updatePH(+e.target.value)); }
 
   const rb = document.getElementById("resetProgress");
   if (rb) rb.addEventListener("click", () => {

@@ -6,19 +6,14 @@
   <meta name="author" content="Qayumov Hayitali">
   <meta name="description" content="Tibbiy kimyo fanidan 10 ta interaktiv virtual laboratoriya ishi: biogen ionlar, bufer eritmalar, oshqozon shirasi, suv qattiqligi, kolloidlar, spirtlar, vino kislota, oqsillar, glyukoza va sovun.">
   <title>Tibbiy Kimyo — 10 ta Virtual Laboratoriya</title>
-  <link rel="stylesheet" href="assets/main.css?v=2">
+  <link rel="stylesheet" href="assets/main.css?v=3">
   <style>
-    .hero-frame #heroArt, .hero-frame #heroArt svg { width: 100%; height: 100%; display: block; }
-    .h-tube { animation: hTube 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-    @keyframes hTube { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .h-bub { animation: hBub 3.2s ease-in infinite; }
-    @keyframes hBub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .55; } 100% { transform: translateY(-90px); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .h-tube, .h-bub { animation: none; } }
-    @media (max-width: 640px) {
-      .hero-caption { display: none; }
-      .filter-tabs { flex-wrap: wrap; }
-      .filter-btn { flex: 1 1 auto; }
-    }
+    .catalog-section { padding-top: 26px; }
+    .cat-title { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.022em; line-height: 1.12; color: var(--ink); margin-top: 6px; }
+    .cat-stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+    .cat-stats span { background: #fff; border: 1px solid var(--line, #d9e3e2); border-radius: 999px; padding: 6px 12px; }
+    .cat-stats b { color: var(--ink); font-family: var(--mono, monospace); }
+    @media (max-width: 640px) { .filter-tabs { flex-wrap: wrap; } .filter-btn { flex: 1 1 auto; } }
     .note-dev { font-size: 13px; color: var(--muted, #5a6b6d); margin-top: 10px; }
   </style>
 </head>
@@ -56,75 +51,17 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Guliston davlat universiteti · Pediatriya ishi · 2025</div>
-        <h1>Tibbiy kimyo <em>virtual</em> laboratoriyasi</h1>
-        <p class="hero-lead">
-          «Tibbiy kimyo» fanidan barcha <strong>10 ta laboratoriya ishi</strong> yagona interaktiv platformada: reaktiv qoʻshib rang va choʻkmani kuzatish, byuretkada titrlash, nazorat savollari, ball va chop etiladigan hisobot.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="labs/01-ionlar.html">1-laboratoriyadan boshlash →</a>
-          <a class="btn btn-secondary" href="#labs">Barcha 10 ta ishni koʻrish</a>
-        </div>
-
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong>10 ta</strong>
-            <span>Uslubiy koʻrsatma asosida toʻliq virtual ish</span>
-          </div>
-          <div class="metric">
-            <strong id="metricDone">0 / 10</strong>
-            <span>Yakunlangan laboratoriyalar</span>
-          </div>
-          <div class="metric">
-            <strong id="metricAvg">—</strong>
-            <span>Oʻrtacha toʻplangan ball</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-frame">
-          <div id="heroArt"></div>
-          <div class="hero-caption">
-            <span><b>Rangli reaksiyalar</b> · biuret, berlin lazuri, Feling, fenolftalein, ksantoprotein</span>
-            <code>10 lab</code>
-          </div>
-        </div>
-
-        <div class="tyndall-widget" aria-label="pH shkalasi va biologik suyuqliklar">
-          <div class="tw-top">
-            <span class="tw-title">pH shkalasi · universal indikator rangini kuzating</span>
-            <span class="tw-readout" id="twReadout">pH 7,4</span>
-          </div>
-          <div class="tw-body">
-            <div class="tw-cuvette">
-              <svg id="twSvg" viewBox="0 0 150 54" aria-hidden="true"></svg>
-            </div>
-            <div class="tw-ctrl">
-              <input id="twSlider" type="range" min="0" max="140" value="74" aria-label="pH qiymati">
-              <div class="tw-scale">
-                <span>0 (kislotali)</span>
-                <span>7 (neytral)</span>
-                <span>14 (ishqoriy)</span>
-              </div>
-              <p class="tw-desc" id="twDesc"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="catalog-section" id="labs">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>Laboratoriya ishlari menyusi</h2>
-          <p>Uslubiy koʻrsatmadagi ketma-ketlik boʻyicha 10 ta amaliy ish — istalgan mavzuni tanlab tajriba oʻtkazing.</p>
+          <div class="eyebrow">Guliston davlat universiteti · Pediatriya ishi · 2025</div>
+          <h1 class="cat-title">Tibbiy kimyo — laboratoriya ishlari</h1>
+          <p>10 ta interaktiv virtual ish: mavzuni tanlang va tajribani boshlang.</p>
+        </div>
+        <div class="cat-stats">
+          <span>Bajarildi: <b id="metricDone">0 / 10</b></span>
+          <span>Oʻrtacha: <b id="metricAvg">—</b></span>
         </div>
       </div>
 
@@ -194,6 +131,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=2"></script>
+<script src="assets/main.js?v=3"></script>
 </body>
 </html>
