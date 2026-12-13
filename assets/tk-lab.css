@@ -14,3 +14,24 @@
   #modal .card { box-shadow: none !important; max-height: none !important; overflow: visible !important; }
   #modal button { display: none !important; }
 }
+
+/* ===== Telefon uchun moslash ===== */
+@media (max-width: 920px) {
+  #stageWrap { height: min(calc(100vw / 1.32), 46vh); min-height: 220px; }
+  .stage-mob-toggle { min-height: 0; width: 30px; height: 30px; padding: 0; justify-content: center; font-size: 12px; right: 6px; bottom: 6px; opacity: .85; }
+  table.j { white-space: normal; font-size: 12px; }
+  table.j th, table.j td { padding: 5px 4px; }
+  aside#panel table.j button { min-height: 30px; padding: 5px 8px; font-size: 11.5px; font-family: inherit; letter-spacing: 0; }
+  aside#panel table.j .tk-inp { width: 64px; min-width: 0; font-size: 16px; padding: 4px 6px; }
+  .tk-inp { font-size: 16px; } /* iOS da avtomatik zoom bo'lmasin */
+  footer.lab-foot { flex-wrap: wrap; justify-content: center; row-gap: 5px; }
+  footer.lab-foot button { flex: 1 1 calc(25% - 6px); min-width: 0; white-space: nowrap; }
+  footer.lab-foot .ig-credit { flex: 0 0 auto; margin: 0 auto; }
+  #modal .card { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .eq { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  footer.lab-foot button { padding: 5px 2px; font-size: 11px; }
+  footer.lab-foot .ig-credit { padding: 5px 10px; font-size: 11px; }
+  aside#panel { padding: 12px 10px 24px; }
+}

@@ -230,11 +230,9 @@ const LabUI = {
       const tb = document.createElement("button");
       tb.type = "button";
       tb.className = "stage-mob-toggle";
-      tb.textContent = "⬆ Sahnani yigʻish";
-      tb.addEventListener("click", () => {
-        const c = sw.classList.toggle("collapsed");
-        tb.textContent = c ? "⬇ Sahnani ochish" : "⬆ Sahnani yigʻish";
-      });
+      const setTb = c => { tb.textContent = c ? "▼" : "▲"; tb.title = c ? "Sahnani ochish" : "Sahnani yigʻish"; tb.setAttribute("aria-label", tb.title); };
+      setTb(false);
+      tb.addEventListener("click", () => setTb(sw.classList.toggle("collapsed")));
       sw.appendChild(tb);
     }
   },

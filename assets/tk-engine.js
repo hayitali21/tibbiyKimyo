@@ -278,6 +278,35 @@ const TK = (() => {
       <line x1="66" y1="${BENCH - 80}" x2="990" y2="${BENCH - 80}" stroke="#ff4d4d" stroke-width="1.3" opacity=".55"/>`;
   }
 
+
+  /* Telefonda sahnani tarkibga moslab yaqinlashtirish (viewBox) */
+  let VB = { x: 0, y: 0, w: 1000, h: 600 };
+  function fitView(st) {
+    const full = { x: 0, y: 0, w: 1000, h: 600 };
+    const r = sceneEl.getBoundingClientRect();
+    if (!st || st.custom || r.width >= 700 || r.width < 50 || r.height < 50) return full;
+    let a = 1000, b = 0;
+    const R = st.reagents || [];
+    if (R.length) {
+      const [cx, span] = shelfGeo(st), w = Math.min(108, span / R.length);
+      a = Math.min(a, cx - R.length * w / 2 - 16); b = Math.max(b, cx + R.length * w / 2 + 16);
+    }
+    const pos = layout(st);
+    (st.vessels || []).forEach(v => {
+      const g = GEO[v.type || "tube"] || GEO.tube, half = Math.max(g.w / 2 + 12, (v.type || "tube") === "tube" ? 52 : 0, 50);
+      a = Math.min(a, pos[v.id] - half); b = Math.max(b, pos[v.id] + half);
+    });
+    if (st.type === "titr") { a = Math.min(a, 380 - 180); b = Math.max(b, 380 + 70); }
+    if (st.laser) a = Math.min(a, 14);
+    const y0 = 42, y1 = BENCH + 58;
+    const H = y1 - y0, asp = r.width / r.height;
+    let W = Math.max(b - a + 40, H * asp);
+    W = Math.min(1000, W);
+    let h = W / asp; if (h < H) h = H; if (h > 600) h = 600;
+    let x = (a + b) / 2 - W / 2; x = clamp(x, 0, 1000 - W);
+    let y = (y0 + y1) / 2 - h / 2; y = clamp(y, 0, 600 - h);
+    return { x, y, w: W, h };
+  }
   function sceneSVG(time) {
     const st = L.stages[S.cur];
     if (!st) return reportScene();
@@ -291,7 +320,7 @@ const TK = (() => {
     (st.vessels || []).forEach(v => { s += vesselSVG(s0.vessels[v.id], pos[v.id], time); });
     if (st.laser) s += laserSVG(st);
     s += animSVG(time);
-    if (st.caption) s += `<rect x="20" y="16" width="${Math.min(960, 34 + st.caption.length * 8.9)}" height="30" rx="8" fill="rgba(15,46,51,.82)"/><text x="34" y="36" font-size="14" font-weight="700" fill="#fff">${st.caption}</text>`;
+    if (st.caption && VB.w >= 1000) s += `<rect x="${VB.x + 12}" y="${VB.y + 10}" width="${Math.min(VB.w - 24, 34 + st.caption.length * 8.9)}" height="30" rx="8" fill="rgba(15,46,51,.82)"/><text x="${VB.x + 26}" y="${VB.y + 30}" font-size="14" font-weight="700" fill="#fff">${st.caption}</text>`;
     return s;
   }
   function reportScene() {
@@ -528,6 +557,8 @@ const TK = (() => {
   function frame(time) {
     const dt = Math.min(80, time - (lastT || time)); lastT = time;
     const moving = step(dt, time);
+    const nv = fitView(L.stages[S.cur]);
+    if (nv.x !== VB.x || nv.y !== VB.y || nv.w !== VB.w || nv.h !== VB.h) { VB = nv; sceneEl.setAttribute("viewBox", `${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`); }
     sceneEl.innerHTML = sceneSVG(time);
     raf = moving ? requestAnimationFrame(frame) : 0;
     if (!moving) lastT = 0;
@@ -758,6 +789,8 @@ const TK = (() => {
     sceneEl = el("scene"); panelEl = el("panel");
     LabUI.initShell(L.id);
     sceneEl.addEventListener("pointerdown", onScene);
+    window.addEventListener("resize", () => kick());
+    if (window.ResizeObserver) new ResizeObserver(() => kick()).observe(sceneEl);
     el("btnTable").onclick = () => modal(`<h1>📋 Kuzatishlar jurnali</h1>${journalHTML()}<div style="margin-top:12px"><button onclick="LabUI.closeModal()">Yopish</button></div>`);
     el("btnHint").onclick = hint;
     el("btnTheory").onclick = () => modal(`<h1>📘 Nazariya</h1>${L.theory}${LabUI.refsHTML()}<div style="margin-top:12px"><button onclick="LabUI.closeModal()">Yopish</button></div>`);
