@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Qayumov Hayitali">
+  <meta name="description" content="Tibbiy kimyo fanidan 10 ta interaktiv virtual laboratoriya ishi: biogen ionlar, bufer eritmalar, oshqozon shirasi, suv qattiqligi, kolloidlar, spirtlar, vino kislota, oqsillar, glyukoza va sovun.">
+  <title>Tibbiy Kimyo — 10 ta Virtual Laboratoriya</title>
+  <link rel="stylesheet" href="assets/main.css?v=1">
+  <style>
+    .hero-frame #heroArt, .hero-frame #heroArt svg { width: 100%; height: 100%; display: block; }
+    .h-tube { animation: hTube 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+    @keyframes hTube { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .h-bub { animation: hBub 3.2s ease-in infinite; }
+    @keyframes hBub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .55; } 100% { transform: translateY(-90px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .h-tube, .h-bub { animation: none; } }
+    .note-dev { font-size: 13px; color: var(--muted, #5a6b6d); margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand-mark" href="#top">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6"/>
+          <path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/>
+          <path d="M7.5 15h9"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Tibbiy Kimyo</strong>
+        <span>Virtual laboratoriya majmuasi</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Boʻlimlar">
+      <a href="#labs">10 laboratoriya</a>
+      <a href="#qoidalar">Hisobot va xavfsizlik</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="nav-progress" title="Bajarilgan laboratoriyalar">
+        <span id="navProgTxt">0/10</span>
+        <span class="bar"><i id="navProgBar"></i></span>
+      </div>
+      <a class="ig-credit" href="https://instagram.com/hayitali1612" target="_blank" rel="noopener noreferrer" title="Instagram: @hayitali1612">@hayitali1612</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Guliston davlat universiteti · Pediatriya ishi · 2025</div>
+        <h1>Tibbiy kimyo <em>virtual</em> laboratoriyasi</h1>
+        <p class="hero-lead">
+          «Tibbiy kimyo» fanidan barcha <strong>10 ta laboratoriya ishi</strong> yagona interaktiv platformada: reaktiv qoʻshib rang va choʻkmani kuzatish, byuretkada titrlash, nazorat savollari, ball va chop etiladigan hisobot.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="labs/01-ionlar.html">1-laboratoriyadan boshlash →</a>
+          <a class="btn btn-secondary" href="#labs">Barcha 10 ta ishni koʻrish</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>10 ta</strong>
+            <span>Uslubiy koʻrsatma asosida toʻliq virtual ish</span>
+          </div>
+          <div class="metric">
+            <strong id="metricDone">0 / 10</strong>
+            <span>Yakunlangan laboratoriyalar</span>
+          </div>
+          <div class="metric">
+            <strong id="metricAvg">—</strong>
+            <span>Oʻrtacha toʻplangan ball</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <div id="heroArt"></div>
+          <div class="hero-caption">
+            <span><b>Rangli reaksiyalar</b> · biuret, berlin lazuri, Feling, fenolftalein, ksantoprotein</span>
+            <code>10 lab</code>
+          </div>
+        </div>
+
+        <div class="tyndall-widget" aria-label="pH shkalasi va biologik suyuqliklar">
+          <div class="tw-top">
+            <span class="tw-title">pH shkalasi · universal indikator rangini kuzating</span>
+            <span class="tw-readout" id="twReadout">pH 7,4</span>
+          </div>
+          <div class="tw-body">
+            <div class="tw-cuvette">
+              <svg id="twSvg" viewBox="0 0 150 54" aria-hidden="true"></svg>
+            </div>
+            <div class="tw-ctrl">
+              <input id="twSlider" type="range" min="0" max="140" value="74" aria-label="pH qiymati">
+              <div class="tw-scale">
+                <span>0 (kislotali)</span>
+                <span>7 (neytral)</span>
+                <span>14 (ishqoriy)</span>
+              </div>
+              <p class="tw-desc" id="twDesc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section" id="labs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Laboratoriya ishlari menyusi</h2>
+          <p>Uslubiy koʻrsatmadagi ketma-ketlik boʻyicha 10 ta amaliy ish — istalgan mavzuni tanlab tajriba oʻtkazing.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Boʻlim boʻyicha saralash">
+          <button type="button" class="filter-btn active" data-group="all">Barchasi (10)</button>
+          <button type="button" class="filter-btn" data-group="anorg">Bioanorganik kimyo (1–5)</button>
+          <button type="button" class="filter-btn" data-group="org">Bioorganik kimyo (6–10)</button>
+        </div>
+
+        <label class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="labSearch" type="search" placeholder="Mavzu, ion yoki reaksiya…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="labs-grid" id="labsGrid"></div>
+    </div>
+  </section>
+
+  <section class="guide-section" id="qoidalar">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:8px">
+        <div>
+          <h2>Laboratoriya hisoboti va xavfsizlik qoidalari</h2>
+          <p>Har bir ish oxirida «Hisobot» boʻlimida yakuniy test va chop etiladigan hisobot bor.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>Laboratoriya hisoboti tarkibi</h3>
+          <ul class="guide-list">
+            <li><span>1</span><div>Mashgʻulot sanasi, laboratoriya ishining tartib raqami va mavzusi.</div></li>
+            <li><span>2</span><div>Ishning maqsadi, kerakli jihoz va reaktivlar roʻyxati.</div></li>
+            <li><span>3</span><div>Ishni bajarish tartibi: har bir tajribada nima qoʻshildi va nima kuzatildi.</div></li>
+            <li><span>4</span><div>Reaksiya tenglamalari, titrlash natijalari va hisoblash formulalari.</div></li>
+            <li><span>5</span><div>Kuzatishlar jadvali va bajarilgan ish boʻyicha xulosa.</div></li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>Texnika xavfsizligi qoidalari</h3>
+          <ul class="guide-list">
+            <li><span>1</span><div>Laboratoriyada xalat va himoya koʻzoynagida ishlang; reaktivlarni tatib yoki hidlab koʻrmang (hid — faqat qoʻl yelpigʻichi bilan).</div></li>
+            <li><span>2</span><div>Kislota va ishqorlarni ehtiyotkorlik bilan quying; konsentrlangan kislotani suvga qoʻshing, aksincha emas.</div></li>
+            <li><span>3</span><div>Probirkani qizdirganda ogʻzini oʻzingiz va qoʻshningizga qaratmang.</div></li>
+            <li><span>4</span><div>Natriy metall, xloroform, brom va AgNO₃ bilan faqat oʻqituvchi nazoratida, moʻrili shkafda ishlang.</div></li>
+            <li><span>5</span><div>Tajriba tugagach natijalarni oʻqituvchiga koʻrsating, ish joyini tartibga keltiring.</div></li>
+          </ul>
+          <p class="note-dev">Virtual laboratoriya haqiqiy mashgʻulotga tayyorgarlik uchun moʻljallangan va uning oʻrnini bosmaydi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>«Tibbiy kimyo» laboratoriya ishlari · Majidov S.A. uslubiy koʻrsatmasi (GulDU, 2025) asosida · Muallif: Qayumov Hayitali</div>
+    <div class="footer-right">
+      <button type="button" class="reset-btn" id="resetProgress">Natijalarni tozalash</button>
+      <a class="ig-credit" href="https://instagram.com/hayitali1612" target="_blank" rel="noopener noreferrer" title="Instagram: @hayitali1612">hayitali1612</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=1"></script>
+</body>
+</html>
